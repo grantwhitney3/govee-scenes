@@ -1,0 +1,11 @@
+# Edit this file with your Govee device and scene names.
+# See config.example.yaml for format details.
+
+lights:
+  - device: "Your Device Name Here"
+    scene: "Your Scene Name Here"
+    type: builtin
+
+  - device: "Another Device Name Here"
+    scene: "Your Scene Name Here"
+    type: builtin

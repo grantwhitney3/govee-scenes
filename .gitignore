@@ -1,6 +1,4 @@
 .env
-config.yaml
-client.py
 __pycache__/
 *.py[cod]
 .venv/
