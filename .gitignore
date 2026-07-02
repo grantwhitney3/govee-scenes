@@ -1,0 +1,15 @@
+.env
+config.yaml
+client.py
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+govee/
+govee_devices.py
+govee_scenes.py
+govee_diy_scenes.py
+govee_device_aliases.py
+govee_diy_scene_aliases.py
+govee_music_modes.py

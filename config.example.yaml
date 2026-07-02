@@ -1,0 +1,17 @@
+# Copy this file to config.yaml and fill in your device and scene names.
+#
+# Device names must match what Govee Cloud returns. Run:
+#   python apply_scenes.py --list-devices
+# to see "~/exact names" from your account.
+#
+# type: builtin  -> Govee built-in scenes (e.g. "Sunset Glow")
+# type: diy      -> Custom DIY scenes created in the Govee Home app
+
+lights:
+  - device: "Living Room Light"
+    scene: "Sunset Glow"
+    type: builtin
+
+  - device: "Bedroom Lamp"
+    scene: "My Custom Scene"
+    type: diy
