@@ -1,5 +1,4 @@
-# Edit this file with your Govee device and scene names.
-# See config.example.yaml for format details.
+# Sanitized copy of config.yaml for sharing. Use your real config.yaml locally.
 
 lights:
   - device: "Your Device Name Here"

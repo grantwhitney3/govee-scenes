@@ -1,4 +1,4 @@
-"""Example script for experimenting with Govee device control."""
+"""Sanitized copy of client.py for sharing. Use your real client.py locally."""
 
 import os
 import random

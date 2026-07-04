@@ -83,6 +83,15 @@ python apply_scenes.py --list-scenes "Living Room Light"
 python apply_scenes.py --list-scenes "Living Room Light" --type diy
 ```
 
+Test LAN control with a known IP (no API key; find the IP in your router DHCP list):
+
+```bash
+python test_lan.py 192.168.1.50
+python test_lan.py 192.168.1.50 --toggle
+python test_lan.py 192.168.1.50 --on
+python test_lan.py 192.168.1.50 --off
+```
+
 ## Optional: Govee Sync Wizard
 
 The `govee-python` package includes an interactive wizard for exploring devices and scenes:
@@ -91,14 +100,26 @@ The `govee-python` package includes an interactive wizard for exploring devices 
 govee-sync
 ```
 
-On Windows, if export fails with `UnicodeEncodeError`, your device or scene names likely contain non-ASCII characters (emoji, etc.). Enable UTF-8 mode first:
+On Windows, `govee-sync` can fail with `UnicodeEncodeError` when device or scene names contain non-ASCII characters. Use the project wrapper, which forces UTF-8 writes:
+
+```powershell
+python run_govee_sync.py
+```
+
+Or set UTF-8 mode and run the stock command:
 
 ```powershell
 $env:PYTHONUTF8 = "1"
 govee-sync
 ```
 
-**Important:** Do not run `govee-sync` from this project directory unless export succeeds. A partial `govee/` folder will break `apply_scenes.py` by shadowing the installed package. Prefer running `govee-sync` from another folder, or use `--list-scenes` below instead of exporting modules.
+**Important:** `govee-sync` exports into a local `govee/` folder. That folder shadows the installed `govee-python` package and breaks `apply_scenes.py`. After exporting, remove it:
+
+```powershell
+Remove-Item -Recurse -Force govee
+```
+
+Prefer `--list-devices` / `--list-scenes` below if you only need names for `config.yaml`.
 
 This script does not require exported Python modules; it resolves devices and scenes dynamically from your config.
 
